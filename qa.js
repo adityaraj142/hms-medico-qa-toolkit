@@ -25,15 +25,46 @@
     { id: 'HMS_TC_007', module: 'Patients', title: 'Full-name search', expected: 'Full name returns 1; shared first name returns 2', actual: app => [app.search('QA Sample Alpha').length, app.search('QA Sample').length], check: observed => observed[0] === 1 && observed[1] === 2 },
     { id: 'HMS_TC_008', module: 'Patients', title: 'Alphabetic phone number', expected: 'Letters rejected; numeric number accepted', actual: app => [app.savePhone('lettersOnly'), app.savePhone('1234567890')], check: observed => !observed[0] && observed[1] }
   ];
+  const steps = [
+    'Open the Upcoming appointments card and inspect the visible dates.',
+    'Book 15:00–14:00 and 16:00–13:00; refresh and check whether they persisted.',
+    'Open Patients and click Next; record the displayed page numbers.',
+    'Compare the Overview patient and care-team totals with their respective lists.',
+    'Filter partial invoices and compare the total and balance with the invoice details.',
+    'Create a synthetic patient born 2099-12-31; refresh and inspect the record.',
+    'Search for the synthetic patient by full name, then by shared first name.',
+    'Enter lettersOnly in the synthetic patient phone field; save and refresh.'
+  ];
   function run(mode) {
     if (!['reported', 'expected'].includes(mode)) throw new Error('Unknown fixture mode');
     const app = adapter(mode === 'reported');
-    return cases.map(({ id, module, title, expected, actual, check }) => {
+    return cases.map(({ id, module, title, expected, actual, check }, index) => {
       const observed = actual(app);
-      return { id, module, title, expected, observed, pass: check(observed) };
+      return { id, module, title, steps: steps[index], expected, observed, pass: check(observed) };
     });
   }
-  const api = { run };
+  function compare() {
+    const reported = run('reported');
+    const expected = run('expected');
+    return reported.map((result, index) => ({ reported: result, expected: expected[index] }));
+  }
+  function report() {
+    const pairs = compare();
+    const lines = [
+      '# HMS Medico QA Regression Report', '',
+      'Synthetic fixture results based on the 7 December 2026 Student Lab findings.', '',
+      `Reported defects: ${pairs.filter(pair => pair.reported.pass).length}/${pairs.length} passed.`,
+      `Expected behavior: ${pairs.filter(pair => pair.expected.pass).length}/${pairs.length} passed.`, ''
+    ];
+    for (const { reported, expected } of pairs) {
+      lines.push(`## ${reported.id} – ${reported.title}`, `Module: ${reported.module}`,
+        `Reproduction: ${reported.steps}`, `Expected: ${reported.expected}`,
+        `Reported fixture: ${reported.pass ? 'PASS' : 'FAIL'} – ${JSON.stringify(reported.observed)}`,
+        `Expected fixture: ${expected.pass ? 'PASS' : 'FAIL'} – ${JSON.stringify(expected.observed)}`, '');
+    }
+    return lines.join('\n');
+  }
+  const api = { run, compare, report };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HmsQA = api;
 })(globalThis);

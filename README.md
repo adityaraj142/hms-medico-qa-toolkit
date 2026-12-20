@@ -4,6 +4,8 @@ A Codex-assisted student QA project based on eight failed HMS Medico test cases 
 
 ## Run
 
+- [Open the live dashboard](https://adityaraj142.github.io/hms-medico-qa-toolkit/). Select **Compare both modes** to review before/after results side by side. Download the Markdown regression report for your QA evidence.
+
 - Download the release archive and extract it. Open `index.html` in a browser. Select **Reported defects** or **Expected behavior**, then run the eight checks. No server, account, or network is required.
 - Alternatively, clone the repository and open `index.html`.
 - For automated checks, install Node.js 20 or later and run `npm test`. Run `npm run demo` to print the reported and expected fixture results.
@@ -23,4 +25,4 @@ All eight original findings are represented. The simulator recreates the behavio
 | HMS_TC_007 | Patients | Full-name search fails |
 | HMS_TC_008 | Patients | Alphabetic phone accepted |
 
-The original observations and reproduction procedures are in [docs/defect-report.md](docs/defect-report.md). The implementation is in `qa.js`, browser entry point in `index.html`, and tests in `tests/qa.test.cjs`. GitHub Actions runs tests on pushes and pull requests.
+The original observations and reproduction procedures are in [docs/defect-report.md](docs/defect-report.md). The implementation is in `qa.js`, browser entry point in `index.html`, and tests in `tests/qa.test.cjs`. GitHub Actions runs tests on pushes and pull requests. See the [architecture diagram](docs/architecture.svg) for the data flow and [workshop-aligned bug report](report.md) for the original eight findings.

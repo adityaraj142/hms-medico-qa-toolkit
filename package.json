@@ -1,1 +1,1 @@
-{"name":"hms-medico-qa-toolkit","version":"1.0.0","private":true,"scripts":{"test":"node --test tests/*.test.cjs","demo":"node demo.cjs"},"engines":{"node":">=20"}}
+{"name":"hms-medico-qa-toolkit","version":"1.1.0","private":true,"scripts":{"test":"node --test tests/*.test.cjs","demo":"node demo.cjs"},"engines":{"node":">=20"}}
